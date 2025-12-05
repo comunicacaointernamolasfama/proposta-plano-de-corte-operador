@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centralização do Plano de Corte - Molas Fama</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 1.4em;
+            color: #764ba2;
+            font-weight: 600;
+        }
+
+        .main-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+        }
+
+        .problema .section-header {
+            border-color: #e74c3c;
+        }
+
+        .solucao .section-header {
+            border-color: #3498db;
+        }
+
+        .novo-modelo .section-header {
+            border-color: #2ecc71;
+        }
+
+        .section-icon {
+            font-size: 3em;
+            margin-right: 15px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .problema .section-title {
+            color: #e74c3c;
+        }
+
+        .solucao .section-title {
+            color: #3498db;
+        }
+
+        .novo-modelo .section-title {
+            color: #2ecc71;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .problema .card {
+            border-color: #e74c3c;
+        }
+
+        .solucao .card {
+            border-color: #3498db;
+        }
+
+        .novo-modelo .card {
+            border-color: #2ecc71;
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-title span {
+            margin-right: 10px;
+        }
+
+        .card-content {
+            padding-left: 15px;
+        }
+
+        .card-content li {
+            margin: 8px 0;
+            list-style: none;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .card-content li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .dor {
+            background: #fee;
+            border-left-color: #e74c3c;
+            margin-top: 10px;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .dor strong {
+            color: #e74c3c;
+        }
+
+        .flow-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .flow-title {
+            text-align: center;
+            font-size: 2em;
+            color: #3498db;
+            margin-bottom: 30px;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .flow-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .flow-box:hover {
+            transform: scale(1.05);
+        }
+
+        .flow-arrow {
+            font-size: 2.5em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .roi-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .roi-title {
+            text-align: center;
+            font-size: 2.5em;
+            color: white;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .roi-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .roi-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .roi-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .roi-card-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .roi-card-content {
+            color: #555;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .roi-card-content strong {
+            color: #f5576c;
+            font-size: 1.2em;
+        }
+
+        .transformation {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .transformation h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+        }
+
+        .transformation-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 20px;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .before, .after {
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .before {
+            background: #fee;
+            border: 3px solid #e74c3c;
+        }
+
+        .after {
+            background: #efe;
+            border: 3px solid #2ecc71;
+        }
+
+        .before h3 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+
+        .after h3 {
+            color: #2ecc71;
+            margin-bottom: 15px;
+        }
+
+        .arrow-transform {
+            font-size: 3em;
+            color: #667eea;
+        }
+
+        .key-insight {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+            font-size: 1.3em;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            font-size: 1.1em;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .transformation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .arrow-transform {
+                transform: rotate(90deg);
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffd89b 0%, #f5576c 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .controle-painel {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .controle-painel h4 {
+            color: #19547b;
+            margin-bottom: 10px;
+        }
+
+        .controle-lista {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .controle-item {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #19547b;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Centralização do Plano de Corte</h1>
+            <p class="subtitle">Molas Fama - Transformação Digital do Setor de Otimização</p>
+        </header>
+
+        <div class="main-sections">
+            <!-- PROBLEMA -->
+            <div class="section problema">
+                <div class="section-header">
+                    <div class="section-icon">❌</div>
+                    <div class="section-title">O PROBLEMA<br><small style="font-size: 0.6em;">Silos Atuais</small></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>🔴</span> Linha Helicoidal
+                    </div>
+                    <div class="card-content">
+                        <strong>Executor:</strong>
+                        <ul>
+                            <li>Clevandy (Gerente de Fábrica)</li>
+                        </ul>
+                        <div class="dor">
+                            <strong>💸 Dores:</strong>
+                            <ul>
+                                <li>Hora-gerente desperdiçada em tarefa operacional</li>
+                                <li>Conhecimento preso na cabeça dele</li>
+                                <li>Risco de perda de expertise</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>🔴</span> Linha Grampos
+                    </div>
+                    <div class="card-content">
+                        <strong>Executoras:</strong>
+                        <ul>
+                            <li>2 Colaboradoras em cálculos manuais</li>
+                            <li>Capacidade atual saturada</li>
+                        </ul>
+                        <div class="dor">
+                            <strong>💸 Dor Principal: CUSTO LINEAR DE CRESCIMENTO</strong>
+                            <ul>
+                                <li><strong>Gargalo:</strong> Para produzir mais, é preciso contratar mais calculistas</li>
+                                <li>Trabalho repetitivo limita escalabilidade</li>
+                                <li>Alto risco de erro humano em processos críticos</li>
+                                <li>Sem padrão de otimização = desperdício</li>
+                                <li><strong>Crescimento refém de contratação</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>🔴</span> Linha Convencionais
+                    </div>
+                    <div class="card-content">
+                        <strong>Executor:</strong>
+                        <ul>
+                            <li>Fábio (Técnico) - 100% do tempo em cálculos</li>
+                            <li>Capacidade operacional no limite</li>
+                        </ul>
+                        <div class="dor">
+                            <strong>💸 Dor Principal: CUSTO LINEAR DE CRESCIMENTO</strong>
+                            <ul>
+                                <li><strong>Gargalo:</strong> Aumento de demanda exige contratar mais técnicos</li>
+                                <li>Tempo operacional impede trabalho analítico</li>
+                                <li>Talento técnico desperdiçado em tarefas repetitivas</li>
+                                <li><strong>Impossível escalar sem aumentar folha de pagamento</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOLUÇÃO -->
+            <div class="section solucao">
+                <div class="section-header">
+                    <div class="section-icon">⚙️</div>
+                    <div class="section-title">A SOLUÇÃO<br><small style="font-size: 0.6em;">Motor n8n</small></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>🧮</span> Tecnologia
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li><strong>Algoritmo de Otimização Unificado</strong></li>
+                            <li>Padronização da lógica de corte</li>
+                            <li>Réplica do conhecimento do Clevandir</li>
+                            <li>Matemática pura aplicada</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>🔄</span> Automação
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li><strong>Input:</strong> Pedidos do sistema</li>
+                            <li><strong>Processamento:</strong> Cálculo matemático do melhor corte</li>
+                            <li><strong>Output:</strong> Geração automática de ordem otimizada</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>🧠</span> Inteligência
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>Sistema aprende com padrões históricos</li>
+                            <li>Otimização global (não local)</li>
+                            <li>Redução máxima de desperdício</li>
+                            <li>Propriedade intelectual da empresa</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOVO MODELO -->
+            <div class="section novo-modelo">
+                <div class="section-header">
+                    <div class="section-icon">✅</div>
+                    <div class="section-title">NOVO MODELO<br><small style="font-size: 0.6em;">Operador Único</small></div>
+                </div>
+
+                <!-- DESTAQUE: A NOVA PROFISSÃO -->
+                <div style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); border-radius: 15px; padding: 30px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(46, 204, 113, 0.4); border: 3px solid #27ae60;">
+                    <h3 style="color: white; font-size: 1.8em; text-align: center; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                        👨‍✈️ A NOVA PROFISSÃO: OPERADOR DE AUTOMAÇÃO
+                    </h3>
+                    
+                    <div style="background: rgba(255, 255, 255, 0.95); border-radius: 12px; padding: 25px; margin-bottom: 20px;">
+                        <h4 style="color: #27ae60; font-size: 1.4em; margin-bottom: 15px; border-bottom: 2px solid #2ecc71; padding-bottom: 10px;">
+                            📋 Best Practices do Cargo
+                        </h4>
+                        
+                        <div style="margin-bottom: 15px; padding: 15px; background: #f0f9ff; border-left: 5px solid #3498db; border-radius: 8px;">
+                            <strong style="color: #3498db; font-size: 1.2em;">Regra 1: Auditoria, não Execução</strong>
+                            <p style="margin-top: 8px; color: #555; line-height: 1.6;">
+                                O operador <strong>nunca faz a conta</strong>, ele confere o resultado. Seu papel é validar, não calcular.
+                            </p>
+                        </div>
+
+                        <div style="margin-bottom: 15px; padding: 15px; background: #fff4e6; border-left: 5px solid #f39c12; border-radius: 8px;">
+                            <strong style="color: #f39c12; font-size: 1.2em;">Regra 2: Gestão por Exceção</strong>
+                            <p style="margin-top: 8px; color: #555; line-height: 1.6;">
+                                Se o sinal está <span style="color: #2ecc71; font-weight: bold;">✓ VERDE</span> no painel, ele aprova em lote. Ele só gasta tempo se o sistema alertar uma anomalia.
+                            </p>
+                        </div>
+
+                        <div style="padding: 15px; background: #f3e5f5; border-left: 5px solid #9b59b6; border-radius: 8px;">
+                            <strong style="color: #9b59b6; font-size: 1.2em;">Regra 3: Feedback Loop</strong>
+                            <p style="margin-top: 8px; color: #555; line-height: 1.6;">
+                                Se o sistema errou, o operador <strong>não corrige na planilha</strong>, ele pede ajuste na lógica do n8n para <strong>não errar nunca mais</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                        <p style="color: white; font-size: 1.25em; font-weight: bold; line-height: 1.7; text-shadow: 1px 1px 3px rgba(0,0,0,0.3);">
+                            🎯 "O Operador de Automação é o <span style="background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 5px;">GUARDA-FREIO</span> da Inteligência Artificial.<br>
+                            Ele garante a <span style="color: #ffd700;">SEGURANÇA</span> do processo enquanto o sistema garante a <span style="color: #00ff88;">VELOCIDADE</span>."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Fluxo Visual: Inteligência Dispersa → Operador Único -->
+                <div style="background: #f8f9fa; border-radius: 12px; padding: 25px; margin-bottom: 20px; border: 2px dashed #2ecc71;">
+                    <h4 style="text-align: center; color: #27ae60; font-size: 1.4em; margin-bottom: 20px;">
+                        🔄 Convergência de Inteligência
+                    </h4>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 15px; align-items: center;">
+                        <div style="text-align: center;">
+                            <div style="background: #fee; border: 2px solid #e74c3c; border-radius: 10px; padding: 15px; margin-bottom: 10px;">
+                                <strong style="color: #e74c3c;">👤 Clevandir</strong><br>
+                                <small>Helicoidal</small>
+                            </div>
+                            <div style="background: #fee; border: 2px solid #e74c3c; border-radius: 10px; padding: 15px; margin-bottom: 10px;">
+                                <strong style="color: #e74c3c;">👥 2 Colaboradoras</strong><br>
+                                <small>Grampos</small>
+                            </div>
+                            <div style="background: #fee; border: 2px solid #e74c3c; border-radius: 10px; padding: 15px;">
+                                <strong style="color: #e74c3c;">👤 Fábio (antigo)</strong><br>
+                                <small>Convencionais</small>
+                            </div>
+                            <p style="margin-top: 15px; color: #e74c3c; font-weight: bold;">❌ Inteligência Dispersa</p>
+                        </div>
+
+                        <div style="text-align: center;">
+                            <div style="font-size: 3em; color: #2ecc71;">→</div>
+                            <p style="color: #27ae60; font-weight: bold; margin-top: 10px;">Sistema n8n<br>+<br>Algoritmo</p>
+                            <div style="font-size: 3em; color: #2ecc71;">→</div>
+                        </div>
+
+                        <div style="text-align: center;">
+                            <div style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); border: 3px solid #27ae60; border-radius: 15px; padding: 25px; color: white; box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);">
+                                <div style="font-size: 3em; margin-bottom: 10px;">👨‍✈️</div>
+                                <strong style="font-size: 1.3em;">FÁBIO</strong><br>
+                                <strong style="font-size: 1.1em;">Operador de Automação</strong><br>
+                                <small style="background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 5px; margin-top: 10px; display: inline-block;">Controle Total:<br>5 Linhas de Produção</small>
+                            </div>
+                            <p style="margin-top: 15px; color: #2ecc71; font-weight: bold;">✅ Inteligência Centralizada</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>👨‍✈️</span> O Piloto: Fábio
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Nova Função:</strong> Não calcula mais!</p>
+                        <ul>
+                            <li>✅ <strong>VALIDA</strong> sugestões do sistema</li>
+                            <li>🔍 <strong>AUDITA</strong> resultados</li>
+                            <li>📤 <strong>DISTRIBUI</strong> ordens de corte</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>🎛️</span> Controle Total
+                    </div>
+                    <div class="controle-painel">
+                        <h4>Painel Único de Gestão:</h4>
+                        <div class="controle-lista">
+                            <div class="controle-item">⚙️ Helicoidal</div>
+                            <div class="controle-item">📎 Grampos</div>
+                            <div class="controle-item">🔩 Convencionais</div>
+                            <div class="controle-item">🔄 Transpasso</div>
+                            <div class="controle-item">📐 Parabólicas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>🔐</span> Human-in-the-Loop
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Validação Humana sobre Sugestão da Máquina</strong></p>
+                        <ul>
+                            <li>Inteligência Artificial + Experiência Humana</li>
+                            <li>Fábio tem poder de veto e ajuste</li>
+                            <li>Sistema aprende com as correções</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FLUXO DE AUTOMAÇÃO -->
+        <div class="flow-section">
+            <h2 class="flow-title">🔄 Fluxo de Automação Completo</h2>
+            <div class="flow-diagram">
+                <div class="flow-box">📥 INPUT<br>Pedidos</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">🧮 PROCESSAMENTO<br>Cálculo Otimizado</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">👨‍✈️ VALIDAÇÃO<br>Fábio</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">📤 OUTPUT<br>Ordem de Corte</div>
+            </div>
+        </div>
+
+        <!-- ROI -->
+        <div class="roi-section">
+            <h2 class="roi-title">💰 ROI - RETORNO SOBRE INVESTIMENTO</h2>
+            <div class="roi-grid">
+                <div class="roi-card">
+                    <div class="roi-icon">💵</div>
+                    <h3 class="roi-card-title">Financeiro</h3>
+                    <div class="roi-card-content">
+                        <p>✅ <strong>COST AVOIDANCE:</strong> Evita contratações futuras</p>
+                        <p style="font-size: 0.95em; margin-top: 8px;">(Crescimento desacoplado de headcount)</p>
+                        <hr style="margin: 15px 0; border: none; border-top: 2px solid #f0f0f0;">
+                        <p>✅ <strong>Realocação Inteligente:</strong> Equipe atual redireccionada</p>
+                        <p style="font-size: 0.95em; margin-top: 8px;">(Opção de dimensionar vs. obrigação de contratar)</p>
+                        <hr style="margin: 15px 0; border: none; border-top: 2px solid #f0f0f0;">
+                        <p>✅ Recuperação de <strong>20% do tempo</strong> do Gerente de Fábrica</p>
+                        <p style="font-size: 0.95em; margin-top: 8px;">(Clevandy liberto para gestão estratégica)</p>
+                        <hr style="margin: 15px 0; border: none; border-top: 2px solid #f0f0f0;">
+                        <p><strong>🎯 Fazer MAIS com a MESMA (ou menor) equipe</strong></p>
+                    </div>
+                </div>
+
+                <div class="roi-card">
+                    <div class="roi-icon">📉</div>
+                    <h3 class="roi-card-title">Material</h3>
+                    <div class="roi-card-content">
+                        <p>✅ <strong>Redução drástica</strong> de sucata de aço</p>
+                        <hr style="margin: 15px 0; border: none; border-top: 2px solid #f0f0f0;">
+                        <p>✅ <strong>Otimização global</strong> de material</p>
+                        <hr style="margin: 15px 0; border: none; border-top: 2px solid #f0f0f0;">
+                        <p>✅ Máxima eficiência por barra cortada</p>
+                        <hr style="margin: 15px 0; border: none; border-top: 2px solid #f0f0f0;">
+                        <p>✅ ROI medido em <strong>toneladas</strong> de aço economizadas</p>
+                    </div>
+                </div>
+
+                <div class="roi-card">
+                    <div class="roi-icon">🔒</div>
+                    <h3 class="roi-card-title">Segurança Estratégica</h3>
+                    <div class="roi-card-content">
+                        <p>✅ <strong>Propriedade intelectual</strong> no SISTEMA</p>
+                        <hr style="margin: 15px 0; border: none; border-top: 2px solid #f0f0f0;">
+                        <p>✅ Não depende de <strong>pessoas específicas</strong></p>
+                        <hr style="margin: 15px 0; border: none; border-top: 2px solid #f0f0f0;">
+                        <p>✅ <strong>Continuidade operacional</strong> garantida</p>
+                        <hr style="margin: 15px 0; border: none; border-top: 2px solid #f0f0f0;">
+                        <p>✅ Conhecimento permanece na <strong>empresa</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRANSFORMAÇÃO -->
+        <div class="transformation">
+            <h2>🚀 Síntese da Transformação</h2>
+            
+            <div class="transformation-grid">
+                <div class="before">
+                    <h3>❌ ANTES (Acoplamento Linear)</h3>
+                    <p>📊 3 Processos Diferentes</p>
+                    <p>→ 3 Padrões de Qualidade</p>
+                    <hr style="margin: 15px 0;">
+                    <p>🧠 Conhecimento Fragmentado</p>
+                    <p>→ Risco de Perda</p>
+                    <hr style="margin: 15px 0;">
+                    <p>💸 <strong>Crescimento = Mais Contratações</strong></p>
+                    <p>→ Custo Operacional Cresce Linearmente</p>
+                </div>
+
+                <div class="arrow-transform">➡️</div>
+
+                <div class="after">
+                    <h3>✅ DEPOIS (Desacoplamento Total)</h3>
+                    <p>🎯 1 Sistema Único</p>
+                    <p>→ 1 Padrão de Excelência</p>
+                    <hr style="margin: 15px 0;">
+                    <p>💾 Conhecimento Sistematizado</p>
+                    <p>→ Asset da Empresa</p>
+                    <hr style="margin: 15px 0;">
+                    <p>⚡ <strong>Produção Cresce, Custo de Corte Fixo</strong></p>
+                    <p>→ Escalabilidade Infinita</p>
+                </div>
+            </div>
+
+            <div class="key-insight">
+                <p>🎯 <span class="highlight">PESSOAS CALCULANDO</span> → <span class="highlight">MÁQUINA CALCULANDO + PESSOAS VALIDANDO</span></p>
+                <p style="margin-top: 15px;">💼 Trabalho Operacional → Trabalho Analítico</p>
+                <p>🧠 Conhecimento Tácito → Conhecimento Explícito</p>
+                <p>📈 Crescimento Refém → Crescimento Autônomo</p>
+                <p style="margin-top: 20px; font-size: 1.1em;">
+                    <strong>🔓 DESACOPLAMENTO: A produção cresce, mas o custo administrativo/técnico de corte permanece FIXO.</strong>
+                </p>
+                <p style="margin-top: 15px; font-size: 1.05em;">
+                    <strong>O operador evolui de EXECUTOR para CONTROLADOR.</strong><br>
+                    <strong>A empresa evolui de DEPENDENTE para AUTÔNOMA.</strong>
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            <p>🏭 <strong>Molas Fama</strong> - Transformação Digital Industrial</p>
+            <p>Labor AI Stack: Automação Inteligente para Manufatura</p>
+        </footer>
+    </div>
+
+    <script>
+        // Animação de entrada suave
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section, .flow-section, .roi-section, .transformation');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '0';
+                        entry.target.style.transform = 'translateY(30px)';
+                        
+                        setTimeout(() => {
+                            entry.target.style.transition = 'all 0.6s ease';
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
